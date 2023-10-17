@@ -16,6 +16,8 @@ REM = [142, 194, 251]
 LightSleep = [85, 139, 247]
 DeepSleep = [38, 74, 160]
 
+file = "Mention screenshot"
+csv_path = "/"
 # Function to determine sleep stage based on pixel color
 def isAwake(pixel):
     pixel = pixel[:3]  # Keep the first three elements to match the shape of Awake
@@ -50,7 +52,7 @@ def assign_sleep_mode(pixel: Any, current_mode: Any) -> Union[Any, Literal[1, 2,
             return 0
     return current_mode
 
-def process_sleep_data(image_path):
+def process_sleep_data(image_path,csv_path):
     screenshot = mpimg.imread(image_path)
 
     temp_image = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
@@ -160,7 +162,8 @@ def process_sleep_data(image_path):
 
     now = datetime.now()
     timestamp = now.strftime("%d-%m-%Y_%H-%M_%s")
-    file_name = f"SleepCycle_{timestamp}.csv"
+    file_name = rf"{csv_path}\SleepCycle_{timestamp}.csv"
     new_df.to_csv(file_name, index=False)
+
 if __name__ == "__main__":
-    process_sleep_data('Screenshot_27_09_new.png')
+    process_sleep_data(file,csv_path)
