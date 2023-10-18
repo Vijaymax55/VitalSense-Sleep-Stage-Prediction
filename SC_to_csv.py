@@ -17,7 +17,7 @@ LightSleep1 = [85,139,247]
 LightSleep2 = [85, 139, 247]
 DeepSleep = [38,74,160]
 
-file = "/Users/vijayprakash/Downloads/Codes/Sleep_cycle/Screenshot_20231017-143742.png"
+file = "/Users/vijayprakash/Downloads/Codes/Sleep_cycle/Screenshot_27_09_new.png"
 csv_path = "/"
 
 # Function to determine sleep stage based on pixel color
