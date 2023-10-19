@@ -1,6 +1,6 @@
 # Sleep Cycle Prediction and Monitoring System
 
-This project aims to develop a system for predicting and monitoring sleep cycles using image data from sleep tracking devices. Understanding sleep stages, such as Awake, REM, Light Sleep, and Deep Sleep, is crucial for improving sleep quality and addressing sleep-related issues. This README file provides an overview of the project and explains the key components and scripts used for data processing and modeling.
+This project aims to develop a system for predicting and monitoring sleep cycles using image data from sleep-tracking devices. Understanding sleep stages, such as Awake, REM, Light Sleep1, Light Sleep2, and Deep Sleep, is crucial for improving sleep quality and addressing sleep-related issues. This README file provides an overview of the project and explains the key components and scripts used for data processing and modeling.
 
 ## Project Overview
 
