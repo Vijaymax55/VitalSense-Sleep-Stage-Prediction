@@ -18,7 +18,7 @@ LightSleep2 = [85, 139, 247]
 DeepSleep = [38,74,160]
 
 file = "/Users/vijayprakash/Downloads/Codes/Sleep_cycle/Screenshot_27_09_new.png"
-csv_path = "/"
+csv_path = "/Users/vijayprakash/Documents/sleep_cycle"
 
 # Function to determine sleep stage based on pixel color
 def isAwake(pixel):
@@ -145,6 +145,7 @@ def process_sleep_data(image_path,csv_path):
     # Split start and end time pixel to hour and minute
     ST, ET = time_str.split(" ")
     ET, _ = ET.split("\n")
+
     from datetime import datetime
     # Getting start and end time
     st_time = datetime.strptime(ST, '%H:%M')
@@ -213,7 +214,7 @@ def process_sleep_data(image_path,csv_path):
 
     # Format the timestamp as per your desired format manually
     timestamp = now.strftime("%d-%m-%Y_%H-%M_%s")
-    file_name = f"SleepCycle_{timestamp}.csv"
+    file_name = f"{csv_path}/SleepCycle_{timestamp}.csv"
     # Save the DataFrame to the file
     new_df.to_csv(file_name, index=False)
 
