@@ -20,14 +20,17 @@ def pre_process_sleep_data(ring_csv,mat_path,data_path):
     merged_data['Time'] = pd.to_datetime(merged_data['Time'], format='%H:%M:%S')
 
     # Add 12 hours to each value in the "Timestamp" column
-    merged_data['Time'] = merged_data['Time'] + pd.to_timedelta('12 hours')
+    #merged_data['Time'] = merged_data['Time'] + pd.to_timedelta('12 hours')
 
     # Format the "Timestamp" column as HH:mm:ss
     merged_data['Time'] = merged_data['Time'].dt.strftime('%H:%M:%S')
-
+    for file in os.listdir(ring_csv):
+        if file.endswith('.csv'):
+            file_path = os.path.join(ring_csv, file)
+            #df = pd.read_csv(file_path)
     # Merge df1 and merged_data on "Time" column
-    df1_path = ring_csv
-    df1 = pd.read_csv(df1_path)
+    #df1_path = ring_csv
+    df1 = pd.read_csv(file_path)
 
     master_data = pd.merge(df1, merged_data, on="Time", how="inner")
 

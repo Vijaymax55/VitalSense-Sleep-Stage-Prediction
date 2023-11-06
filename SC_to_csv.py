@@ -17,8 +17,8 @@ LightSleep1 = [85,139,247]
 LightSleep2 = [85, 139, 247]
 DeepSleep = [38,74,160]
 
-file = "/Users/vijayprakash/Downloads/Codes/Sleep_cycle/Screenshot_27_09_new.png"
-csv_path = "/Users/vijayprakash/Documents/sleep_cycle"
+file = rf"C:\Users\Amarjith CK\Documents\Blusim\Git-repos\data\sc\Screenshot_20231020-115704.png"
+csv_path = rf"C:\Users\Amarjith CK\Documents\Blusim\Git-repos\data\20231020\sleep_ring"
 
 # Function to determine sleep stage based on pixel color
 def isAwake(pixel):
@@ -70,7 +70,7 @@ def assign_sleep_mode(pixel: Any, current_mode, x, y):
 #screenshot = mpimg.imread('Screenshot_20231017-143742.png')
 
 # Create a temporary image file from the screenshot
-def process_sleep_data(image_path,csv_path):
+def process_sleep_data(image_path,csv_path,date):
     file = mpimg.imread(image_path)
 
     temp_image = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
@@ -144,6 +144,7 @@ def process_sleep_data(image_path,csv_path):
 
     # Split start and end time pixel to hour and minute
     ST, ET = time_str.split(" ")
+    print(ET)
     ET, _ = ET.split("\n")
 
     from datetime import datetime
@@ -188,8 +189,8 @@ def process_sleep_data(image_path,csv_path):
         label = row['label']
 
         while current_time <= end_time:
-            unix_time = int(current_time.timestamp())
-            rearranged_data.append({'unixtime': unix_time, 'Time': current_time.strftime('%H:%M:%S'), 'label': label})
+            #unix_time = int(current_time.timestamp())
+            rearranged_data.append({ 'Time': current_time.strftime('%H:%M:%S'), 'label': label})
             current_time += timedelta(seconds=1)
 
     # Create a new DataFrame from the rearranged data
@@ -209,12 +210,9 @@ def process_sleep_data(image_path,csv_path):
     # Replace numerical values in the 'label' column with actual values
     new_df['label'] = new_df['label'].replace(value_mapping)
 
-    # Construct the file name with the timestamp
-    now = datetime.now()
-
-    # Format the timestamp as per your desired format manually
-    timestamp = now.strftime("%d-%m-%Y_%H-%M_%s")
-    file_name = f"{csv_path}/SleepCycle_{timestamp}.csv"
+    date = datetime.datetime.strptime(date, "%Y%m%d")
+    date = date.strftime("%Y-%m-%d")
+    file_name = f"{csv_path}/sleep_cycle_{date}.csv"
     # Save the DataFrame to the file
     new_df.to_csv(file_name, index=False)
 
