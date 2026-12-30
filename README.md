@@ -1,5 +1,7 @@
 # Sleep Cycle Prediction
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Vijaymax55/VitalSense-Sleep-Stage-Prediction/blob/main/sc_model_v2.ipynb)
+
 **Sleep stage prediction from piezoelectric sensors, validated against Apple Watch ground truth.**
 
 Part of the BluSim contactless vital prediction system. See [contactless-vital-predictor](https://github.com/Vijaymax55/contactless-vital-predictor) for the full story.
